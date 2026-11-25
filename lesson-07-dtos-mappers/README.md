@@ -460,11 +460,7 @@ public record CreatePizzaRequest(String name, BigDecimal price, String descripti
 **Pros:** no extra dependency, completely explicit, easy to debug.
 **Cons:** tedious for large models, and the compiler does **not** warn you when you add a field to the entity and forget to map it.
 
-#### 3. **Reflection-based Libraries** (e.g. ModelMapper) ❌
-
-Libraries like ModelMapper copy fields by matching names *at runtime* via reflection. Less code, but mapping errors only show up when the code runs, it's slower, and it's hard to see what actually happens. Not recommended.
-
-#### 4. **MapStruct** ✅ (PizzaStore's choice)
+#### 3. **MapStruct** ✅ (PizzaStore's choice)
 
 MapStruct is an **annotation processor**: you write an interface, and MapStruct generates the plain-Java implementation (the same code you would write by hand in option 2) at **compile time**.
 

@@ -358,7 +358,7 @@ public PizzaResponse updateNutritionalInfo(Long id, NutritionalInfoRequest reque
 }
 ```
 
-It takes the existing `NutritionalInfoRequest`, so it knows nothing about Open Food Facts: the service layer stays independent of where the numbers come from. Updating the existing row instead of replacing the object avoids deleting and re-inserting it (`orphanRemoval` on `Pizza.nutritionalInfo`).
+It takes the existing `NutritionalInfoRequest`, so it knows nothing about Open Food Facts: the service layer stays independent of where the numbers come from. (The `-Request` name is historical: the record already existed as the nested `nutritionalInfo` field of `CreatePizzaRequest` and `UpdatePizzaRequest`, and still is one. For the import it is not a client request at all, so a stricter design would give this method a neutral type such as `NutritionalValues`, with the controller and the import service each mapping to it. We reuse the existing record to keep the lesson small.) Updating the existing row instead of replacing the object avoids deleting and re-inserting it (`orphanRemoval` on `Pizza.nutritionalInfo`).
 
 ### Step 8: The Import Service
 
