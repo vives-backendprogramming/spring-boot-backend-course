@@ -1719,7 +1719,7 @@ The full-stack tests of Lesson 12 needed the same change: [`PizzaStoreApiIntegra
 | | `PizzaJsonTest`, `PizzaMapperTest`, `OpenFoodFactsClientTest` | 13 |
 | Full stack | `ApplicationSmokeTest`, `PizzaIntegrationTest`, `PizzaStoreApiIntegrationTest`, `BeanOverrideIntegrationTest`, `SecurityIntegrationTest` | 38 |
 
-Compared with Lesson 12, this is the test suite of the final PizzaStore: the controller tests are written with `RestTestClient` only (Lesson 12's side-by-side comparison classes `PizzaControllerRestTestClientTest` and `PizzaControllerMockMvcTesterTest` have done their job and are not carried over), and `AuthControllerTest`, `SecurityIntegrationTest`, the role and ownership tests and the password-hashing tests in `CustomerServiceTest` are new.
+Compared with Lesson 12, this is the test suite of the final PizzaStore: the controller tests are written with `RestTestClient` only (Lesson 12's side-by-side comparison class `PizzaControllerRestTestClientTest` has done its job and is not carried over), and `AuthControllerTest`, `SecurityIntegrationTest`, the role and ownership tests and the password-hashing tests in `CustomerServiceTest` are new.
 
 ### Best Practices for Security Testing
 
