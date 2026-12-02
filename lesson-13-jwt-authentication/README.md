@@ -214,7 +214,15 @@ Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 String username = auth.getName();
 ```
 
-Or, much cleaner, let Spring inject it into a controller parameter with `@AuthenticationPrincipal`. PizzaStore does exactly that for `GET /api/customers/me`, through its own meta-annotation `@CurrentUser` (see [Method Security](#5-who-am-i-authenticationprincipal-and-currentuser)):
+Or, much cleaner, let Spring inject it into a controller parameter with `@AuthenticationPrincipal`. 
+
+```java
+@GetMapping("/me")
+public ResponseEntity<CustomerResponse> getCurrentCustomer(@AuthencationPrincipal UserDetails userDetails) {
+    return ResponseEntity.ok(customerService.findByEmail(userDetails.getUsername()));
+}
+```
+PizzaStore does exactly that for `GET /api/customers/me`, through its own meta-annotation `@CurrentUser` (see [Method Security](#5-who-am-i-authenticationprincipal-and-currentuser)):
 
 ```java
 @GetMapping("/me")
